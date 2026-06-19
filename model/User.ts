@@ -24,6 +24,8 @@ export interface User extends Document {
   password: string;
   verifyCode: string;
   verifyCodeExpiry: Date; 
+  resetPasswordCode: string;
+  resetPasswordCodeExpiry: Date|null;
   isVerified: boolean;
   isAcceptingMessages: boolean;
   messages: Message[];
@@ -54,6 +56,15 @@ const UserSchema: Schema<User> = new mongoose.Schema({
   verifyCodeExpiry: {
     type: Date,
     required: [true, 'Verify Code Expiry is required'],
+  },
+  resetPasswordCode: {
+  type: String,
+  default: '',
+  },
+
+  resetPasswordCodeExpiry: {
+  type: Date,
+  default: null,
   },
   isVerified: {
     type: Boolean,

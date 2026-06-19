@@ -4,12 +4,15 @@ import UserModel from "@/model/User"
 import { User } from "next-auth"
 
 
-export async function DELETE(request:Request, {params} : {params:{messageid:string}}){
-    const messageId=params.messageid;
+export async function DELETE(
+ request: Request,
+ { params }: { params: Promise<{ messageid: string }> }
+) {
+    const { messageid } = await params;
     await dbConnect()
     const session=await auth()
     const user : User=session?.user 
-    if(!session || session.user){
+    if(!session || !session.user){
         return Response.json({
             success: false,
             message: "not authenticated"
@@ -19,7 +22,7 @@ export async function DELETE(request:Request, {params} : {params:{messageid:stri
     try{
         const updateResult=await UserModel.updateOne(
             {_id: user._id},
-           {$pull : {messages:{_id:messageId}}}
+           {$pull : {messages:{_id:messageid}}}
         )
         if(updateResult.modifiedCount==0){
             return Response.json(

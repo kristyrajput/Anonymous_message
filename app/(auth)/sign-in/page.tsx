@@ -105,6 +105,14 @@ const onSubmit = async (data: z.infer<typeof signInSchema>) => {
               )}
             />
           </FieldGroup>
+          <div className="text-right">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-blue-600 hover:text-blue-800"
+            >
+              Forgot Password?
+            </Link>
+          </div>
          <Button type='submit'>LogIn </Button>
         </form>
         <div className="text-center mt-4">
